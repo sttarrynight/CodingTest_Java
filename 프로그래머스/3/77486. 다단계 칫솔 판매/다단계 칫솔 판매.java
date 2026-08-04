@@ -1,42 +1,48 @@
 import java.util.*;
 
+class Person {
+    String name;
+    Person parent;
+    int money;
+    
+    public Person(String name, Person parent, int money) {
+        this.name = name;
+        this.parent = parent;
+        this.money = money;
+    }
+    
+    public void getReward(int m) {
+        int toParentMoney = (int) (m * 0.10);
+        this.money += m - toParentMoney;
+        if(this.parent != null) {
+            this.parent.getReward(toParentMoney);
+        }
+    }
+}
+
 class Solution {
     public int[] solution(String[] enroll, String[] referral, String[] seller, int[] amount) {
-        Map<String,String> referralMap = new HashMap<>();
-        Map<String,Integer> totalGetMap = new HashMap<>();
+        Map<String,Person> sellerMap = new HashMap<>();
+        
+        for(String name : enroll) {
+            sellerMap.put(name, new Person(name, null, 0));
+        }
         
         for(int i=0; i<enroll.length; i++) {
-            referralMap.put(enroll[i],referral[i]);
-            totalGetMap.put(enroll[i],0);
+            if(enroll[i].equals("-")) {
+                continue;
+            }
+            sellerMap.get(enroll[i]).parent = sellerMap.get(referral[i]);
         }
         
         for(int i=0; i<seller.length; i++) {
-            String sellee = seller[i];
-            int amt = amount[i] * 100;
-            
-            while(true) {
-                if(amt < 10) {
-                    totalGetMap.put(sellee,totalGetMap.get(sellee) + amt);
-                    break;
-                }
-                
-                int tenPer = (int) (amt * 0.10);
-                
-                totalGetMap.put(sellee,totalGetMap.get(sellee) + (amt - tenPer));
-                
-                amt = tenPer;
-                sellee = referralMap.get(sellee);
-                
-                if(sellee.equals("-")) {
-                    break;
-                }
-            }
+            sellerMap.get(seller[i]).getReward(amount[i] * 100);
         }
         
         int[] answer = new int[enroll.length];
         
         for(int i=0; i<answer.length; i++) {
-            answer[i] = totalGetMap.get(enroll[i]);
+            answer[i] = sellerMap.get(enroll[i]).money;
         }
         
         return answer;
