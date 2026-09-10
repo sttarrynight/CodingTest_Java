@@ -12,9 +12,9 @@ class Solution {
             }
         });
         
+        int rank = 1;
         int max = -1;
-        
-        List<Integer> scoresSum = new ArrayList<>();
+        int wanhoSum = wanho[0] + wanho[1];
         
         for(int i=0; i<scores.length; i++) {
             if(scores[i][1] < max) {
@@ -22,25 +22,12 @@ class Solution {
                 continue;
             }
             
-            scoresSum.add(scores[i][0] + scores[i][1]);
+            if(scores[i][0] + scores[i][1] > wanhoSum) {
+                rank++;
+            }
             
             if(scores[i][1] > max) {
                 max = scores[i][1];
-            }
-        }
-        
-        scoresSum.sort((s1,s2) -> {
-            return s2 - s1;
-        });
-        
-        int rank = 0;
-        int num = Integer.MAX_VALUE;
-        int wanhoSum = wanho[0] + wanho[1];
-        
-        for(int i=0; i<scoresSum.size(); i++) {
-            if(scoresSum.get(i)==wanhoSum) {
-                rank = i+1;
-                break;
             }
         }
         
