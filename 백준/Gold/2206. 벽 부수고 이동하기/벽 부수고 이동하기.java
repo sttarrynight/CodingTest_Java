@@ -60,16 +60,13 @@ public class Main {
 				
 				if(ni<0 || ni>=N || nj<0 || nj>=M) continue;
 				
-				if(map[ni][nj] == 1) {
-					if(cur.k > 0 && cur.k-1 > visited[ni][nj]) {
-						visited[ni][nj] = 0;
-						queue.add(new P(ni,nj,cur.cnt+1,cur.k-1));
-					} else continue;
-				} else {
-					if(cur.k > visited[ni][nj]) {
-						visited[ni][nj] = cur.k;
-						queue.add(new P(ni,nj,cur.cnt+1,cur.k));
-					}
+				int remainK = cur.k - map[ni][nj];
+				
+				if(remainK < 0) continue;
+				
+				if(remainK > visited[ni][nj]) {
+					visited[ni][nj] = remainK;
+					queue.add(new P(ni,nj,cur.cnt+1,remainK));
 				}
 			}
 		}
