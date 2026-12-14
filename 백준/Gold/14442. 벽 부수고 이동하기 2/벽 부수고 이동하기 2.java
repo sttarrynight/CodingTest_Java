@@ -65,12 +65,10 @@ public class Main {
 				
 				int remainK = map[ni][nj]==1 ? cur.left - 1 : cur.left;
 				
-				if(remainK < 0) continue;
+				if(remainK <= visited[ni][nj]) continue;
 				
-				if(remainK > visited[ni][nj]) {
-					visited[ni][nj] = remainK;
-					queue.add(new Horse(ni,nj,cur.cnt+1,remainK));
-				}
+				visited[ni][nj] = remainK;
+				queue.add(new Horse(ni,nj,cur.cnt+1,remainK));
 			}
 		}
 		
